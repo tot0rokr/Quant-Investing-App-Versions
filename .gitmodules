@@ -1,0 +1,3 @@
+[submodule "versions/v0-bare"]
+	path = versions/v0-bare
+	url = ./versions/v0-bare
