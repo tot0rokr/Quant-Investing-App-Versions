@@ -1,0 +1,8 @@
+# 메타 repo 자체에는 거의 ignore할 게 없다.
+# 각 서브모듈의 .home runtime 산출물은 서브모듈 자체의 .gitignore에서 처리.
+
+# OS / editor 부산물
+.DS_Store
+*.swp
+*.swo
+*~
