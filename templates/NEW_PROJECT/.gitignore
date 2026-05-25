@@ -1,0 +1,43 @@
+# Runtime state from the isolated claude CLI. Never committed.
+.home/.claude/.credentials.json
+.home/.claude/projects/
+.home/.claude/sessions/
+.home/.claude/file-history/
+.home/.claude/telemetry/
+.home/.claude/statsig/
+.home/.claude/shell-snapshots/
+.home/.claude/plugins/
+.home/.claude/cache/
+.home/.claude/tasks/
+.home/.claude/session-env/
+.home/.claude/paste-cache/
+.home/.claude/backups/
+.home/.claude/*.jsonl
+.home/.claude/stats-cache.json
+.home/.claude/policy-limits.json
+.home/.claude/mcp-needs-auth-cache.json
+.home/.claude/.last-cleanup
+
+# Symlinks bootstrapped at launch time (point at the real $HOME).
+.home/.gitconfig
+.home/.ssh
+
+# 비밀값 (API 키 등). 절대 커밋 금지.
+.env
+.env.local
+.env.*.local
+
+# 언어별 빌드 부산물 — 컨테이너에서 생성되어도 호스트에 안 남기
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+target/
+dist/
+build/
+
+# OS / editor 부산물
+.DS_Store
+*.swp
+*.swo
+*~

@@ -1,0 +1,33 @@
+# 두 서비스: app(실제 실행) / test(테스트 러너).
+# 둘 다 같은 이미지를 공유하고 repo 디렉토리를 /app 에 바인드 마운트한다.
+
+x-base: &base
+  build: .
+  working_dir: /app
+  volumes:
+    - .:/app
+    - cache:/cache
+  environment:
+    - QUANT_CACHE_DIR=/cache
+    - PYTHONUNBUFFERED=1
+  # 비밀값(API 키 등)은 .env 파일에 두고 아래 주석 해제.
+  # .env 는 .env.example 을 복사해서 만든다 (cp .env.example .env).
+  # env_file:
+  #   - .env
+
+services:
+  app:
+    <<: *base
+    # 기본 진입점은 bash. 사용 예:
+    #   docker compose run --rm app python -m quant.cli ...
+    #   docker compose up app
+    command: ["bash"]
+
+  test:
+    <<: *base
+    # FIXME: 이 버전의 테스트 러너로 교체
+    #   예) ["pytest", "-v"]   ["vitest", "run"]   ["cargo", "test"]
+    command: ["echo", "FIXME: configure test runner in docker-compose.yml"]
+
+volumes:
+  cache:
